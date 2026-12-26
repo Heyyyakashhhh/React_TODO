@@ -6,7 +6,7 @@ function TodoItem({ todo }) {
 
     const[isTodoEditable , setIsTodoEditable] = useState(false)
     const[todoMsg , setTodoMsg] = useState(todo.title)
-    const { updateTodo , deleteTodo , toggleComplete} = useTodoContext()
+    const { updateTodo , deleteTodo , toggleComplete , themeMode} = useTodoContext()
 
 
     const editTodo =()=>{
@@ -24,9 +24,16 @@ function TodoItem({ todo }) {
 
     return (
         <div
-            className={`flex border border-black/10 rounded-lg px-3 py-1.5 gap-x-3 shadow-sm shadow-white/50 duration-300  text-black ${
-                todo.completed ? "bg-[#c6e9a7]" : "bg-[#ccbed7]"
-            }`}
+            className={`flex border border-black/10 rounded-lg px-3 py-1.5 gap-x-3 shadow-sm shadow-white/50 duration-300
+  ${
+    todo.completed
+      ? (themeMode === 'dark'
+          ? 'bg-green-900 text-green-100'
+          : 'bg-[#c6e9a7] text-black')
+      : (themeMode === 'dark'
+          ? 'bg-slate-700 text-white'
+          : 'bg-[#ccbed7] text-black')
+  }`}
         >
             <input
                 type="checkbox"
@@ -45,7 +52,7 @@ function TodoItem({ todo }) {
             />
             {/* Edit, Save Button */}
             <button
-                className="inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0 disabled:opacity-50"
+                className={`inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center ${themeMode === 'dark' ? 'bg-gray-700' : 'bg-gray-50'} shrink-0 disabled:opacity-50`}
                 onClick={() => {
                     if (todo.completed) return;
 
@@ -59,7 +66,7 @@ function TodoItem({ todo }) {
             </button>
             {/* Delete Todo Button */}
             <button
-                className="inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center bg-gray-50 hover:bg-gray-100 shrink-0"
+                className={`inline-flex w-8 h-8 rounded-lg text-sm border border-black/10 justify-center items-center ${themeMode==='dark' ?'bg-gray-700 text-white' : 'bg-gray-50 text-black'} shrink-0`}
                 onClick={() => deleteTodo(todo.id)}
             >
                 ❌

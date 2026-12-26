@@ -7,7 +7,10 @@ import TodoItem from './components/TodoItem'
 import ThemeBtn from './components/ThemeBtn'
 function App() {
   //State to hold the list of todos
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(()=>{
+    const savedTodos = localStorage.getItem('todos');
+    return savedTodos ? JSON.parse(savedTodos) : [];
+  })
   const [themeMode  , setThemeMode] =useState('dark')
 
   const lightMode =()=>{
@@ -38,12 +41,7 @@ function App() {
     setTodos((prev)=> prev.map((prevTodos) => prevTodos.id === id ?  {...prevTodos , completed : !prevTodos.completed}: prevTodos))
   }
 
-  //Get todos from local storage when the component mounts
-  useEffect(()=>{
-    const getTodos = JSON.parse(localStorage.getItem('todos')) 
-    if(todos && todos.length >0) setTodos(getTodos)
 
-  },[])
 
  //Save todos to local storage whenever the todos state changes
   useEffect(()=>{
