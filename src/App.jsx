@@ -2,49 +2,59 @@ import { useState , useEffect } from 'react'
 import { TodoProvider } from './context'
 
 import './App.css'
+import TodoForm from './components/TodoForm'
+import TodoItem from './components/TodoItem'
 
 function App() {
+  //State to hold the list of todos
   const [todos, setTodos] = useState([])
 
+  //Add a new todo to the list
   const addTodo = (todo)=>{
     setTodos((prev) => [ {id : Date.now() , ...todo} , ...prev ])
   }
-
+ //Update an existing todo in the list
   const updateTodo = (id , todo)=>{
     setTodos((prev) => prev.map((prevTodo) => prevTodo.id === id ? {...prevTodo , ...todo} : prevTodo))
   }
-
+  //Delete a todo from the  list
   const deleteTodo =(id)=>{
     setTodos((prev)=> prev.filter((prevTodo)=> prevTodo.id !==id ))
   }
-
+  
+  //Toggle the completed status of a todo
   const toggleComplete = (id)=>{
     setTodos((prev)=> prev.map((prevTodos) => prevTodos.id === id ?  {...prevTodos , completed : !prevTodos.completed}: prevTodos))
   }
 
   //Get todos from local storage when the component mounts
   useEffect(()=>{
-    const getTodos = JSON.parse(localStorage.getItems('todos'))
+    const getTodos = JSON.parse(localStorage.getItem('todos')) 
     if(todos && todos.length >0) setTodos(getTodos)
 
   },[])
 
-
+ //Save todos to local storage whenever the todos state changes
   useEffect(()=>{
-    localStorage.setItem('todos' , JSON.stringify(todos))
+localStorage.setItem('todos' , JSON.stringify(todos))
 
   },[todos])
   return (
     <TodoProvider value={{todos, addTodo , updateTodo , deleteTodo , toggleComplete}}>
-    
-<div className="flex flex-wrap min-h-screen items-center">
-                <div className="w-full">
-                    <div className="w-full max-w-sm mx-auto flex justify-end mb-4">
-                        
+    <div className="bg-[#172842] min-h-screen py-8">
+                <div className="w-full max-w-2xl mx-auto shadow-md rounded-lg px-4 py-3 text-white">
+                    <h1 className="text-2xl font-bold text-center mb-8 mt-2">Manage Your Todos</h1>
+                    <div className="mb-4">
+                        {/* Todo form goes here */} 
+                        <TodoForm/>
                     </div>
-
-                    <div className="w-full max-w-sm mx-auto">
-                       
+                    <div className="flex flex-wrap gap-y-3">
+                        {/*Loop and Add TodoItem here */}
+                        {todos.map((todo)=>(
+                          <div key={todo.id}>
+                            <TodoItem todo={todo} />
+                          </div>
+                        ))}
                     </div>
                 </div>
             </div>
