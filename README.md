@@ -1,16 +1,26 @@
-# React + Vite
+# React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A clean and responsive Todo application built with **React** and **Vite**. It uses the **React Context API** for efficient global state management, allowing users to manage their daily tasks and seamlessly toggle between **Dark and Light themes**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Task Management (CRUD):** Add, edit, complete, and delete todos effortlessly.
+- **Global State with Context API:** Centralized state management for todos and theme preferences without prop drilling.
+- **Dark / Light Theme Toggle:** Switch smoothly between dark and light modes for better readability and user experience.
+- **Responsive Design:** Works smoothly across desktop and mobile screen sizes.
+- **Fast Development & Build:** Powered by Vite with Hot Module Replacement (HMR).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React.js
+- **State Management:** React Context API
+- **Build Tool:** Vite
+- **Styling:** CSS / Tailwind CSS *(update if needed)*
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Follow these steps to run the project locally:
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/Heyyyakashhhh/React_TODO.git](https://github.com/Heyyyakashhhh/React_TODO.git)
