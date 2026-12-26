@@ -14,7 +14,16 @@ export const TodoContext = createContext({
     updateTodo : (id, todo) => {},
     deleteTodo : (id)=> {},
     toggleComplete : (id)=>{},
+
+    //Theme mode state and functions
+    themeMode : 'light',
+    darkMode : ()=>{},
+    lightMode : ()=>{}
 })
+
+
+
+
 
 //Create provider component
 export const TodoProvider = TodoContext.Provider
